@@ -113,6 +113,8 @@ Every method below is implemented in this repo. The ones marked *adapted* differ
 | Mean gap + IN-model feature (logistic) | 70.0% (out-of-fold) | 67.1% |
 | **Gaussian LR, κ = 8, 4 IN/OUT pairs** | **71.2%** (AUC 0.974) | **76.6%** |
 
+Held-out is the validation target. On the final target, the same frozen Gaussian LR scored **71.3%**.
+
 ### What did not help, and why
 
 Each idea was tested against the frozen Gaussian LR with the same references, mostly with a strict protocol: **leave one shadow pair out, both as training rows and from every feature's reference pool, and evaluate on held-out text groups.** Differences come with stratified paired-bootstrap intervals.
@@ -158,7 +160,9 @@ notebooks/
   05_ez_mia_error_zone.ipynb                      EZ-MIA, checked against the reference implementation
   06_rmia_and_likelihood_ratio_variants.ipynb     RMIA, LR variance variants, token-level LR
   07_ensembles_and_gradient_drift.ipynb           held-out-model ensembles, G-Drift pilot and full test, calibrated drift
-  08_recall_and_quantile_calibration.ipynb        ReCaLL extraction, non-member pool, target-calibration gate
+  08_recall_and_quantile_calibration.ipynb        post-freeze κ/reference variants, ReCaLL extraction, non-member pool,
+                                                  target-calibration gate, AB-1: report ablations (Table 1, Fig. 4)
+  *.py                                            standalone copies of the post-freeze cells in 08 (V-*, KR-1, GN, VIN-1, ...)
 src/mia_lora/                                     reusable implementation
   data.py      normalization, text/prefix membership, overlap groups, complementary splits
   losses.py    per-token losses for base model + LoRA adapter
